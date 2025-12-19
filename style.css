@@ -1,0 +1,117 @@
+/* استخدام خط بسيط ونظيف */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #4CAF50; /* أخضر حديث */
+    --background-color: #f4f4f9;
+    --text-color: #333;
+    --grid-bg: #fff;
+    --highlight-color: #FF5722; /* برتقالي لامع للتأكيد */
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#game-container {
+    background: var(--grid-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* الأزرار العصرية */
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button:hover {
+    background-color: #43A047;
+    transform: translateY(-2px);
+}
+
+/* شاشات العرض */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* شبكة اللعبة */
+#game-grid {
+    display: grid;
+    gap: 2px;
+    margin: 20px auto;
+    border: 3px solid var(--text-color);
+    background-color: #eee;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.1s;
+}
+
+/* عناصر اللعبة */
+.player {
+    background-color: var(--highlight-color);
+    border-radius: 50%; /* لجعل اللاعب دائرياً */
+    border: 3px solid var(--text-color);
+    width: 80%;
+    height: 80%;
+}
+
+.target {
+    background-color: var(--primary-color);
+    border-radius: 4px;
+    width: 60%;
+    height: 60%;
+}
+
+.wall {
+    background-color: var(--text-color);
+}
+
+/* الأنماط الإضافية */
+#info-bar {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: var(--highlight-color);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
